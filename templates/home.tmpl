@@ -1,0 +1,270 @@
+{{template "base/head" .}}
+<style>
+	.gitlgbt-hero {
+		position: relative;
+		padding: 2rem 2rem;
+		padding-block-end: 8rem;
+		margin-block-end: -6rem;
+		background-color: var(--color-nav-bg);
+		font-size: 1.375rem;
+		overflow: hidden;
+	}
+
+	.gitlgbt-hero .background {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		background-size: 150%;
+		background-position: 0% 30%;
+		mix-blend-mode: lighten;
+		filter: blur(6px);
+		opacity: 0.4;
+	}
+
+	@media (prefers-color-scheme: light) {
+		.gitlgbt-hero .background {
+			display: none;
+		}
+	}
+
+	.gitlgbt-hero > * {
+		position: relative;
+	}
+
+	/* another part part */
+	.gitlgbt-hero-inner {
+		display: grid;
+		gap: 1rem;
+		max-width: 75rem;
+		margin-inline: auto;
+		align-items: center;
+	}
+
+	.gitlgbt-hero .text {
+		text-align: center;
+	}
+
+	.gitlgbt-hero .text p {
+		font-weight: 500;
+		max-width: 48rem;
+		margin-inline: auto;
+		margin-block-end: 1.5rem;
+		font-size: 1.375rem;
+		color: var(--color-text-light);
+	}
+
+	.gitlgbt-hero .text h1 {
+		font-weight: 800;
+		font-size: 2.5rem;
+		line-height: 1.1;
+		max-width: 42rem;
+		margin-inline: auto;
+		margin-block-end: 1rem;
+	}
+
+	.gitlgbt-hero .img {
+		order: -1;
+		display: flex;
+		justify-content: center;
+		width: 8rem;
+		height: 8rem;
+		margin-inline: auto;
+		margin-block-end: 1rem;
+	}
+
+	.gitlgbt-hero .img img {
+		width: 100%;
+		height: 100%;
+	}
+
+	.gitlgbt-sellingpoints {
+		position: relative;
+		display: grid;
+		gap: 1rem;
+		width: 100%;
+		max-width: 75rem;
+		margin-inline: auto;
+		justify-content: center;
+		font-size: 1.375rem;
+		padding-inline: 1.5rem;
+	}
+
+	.gitlgbt-sellingpoints .sellingpoint {
+		border-radius: 0.25rem;
+		box-shadow: 0 0 1rem rgb(0 0 0 / 25%);
+		width: 100%;
+		padding: 1.25rem 1.25rem;
+		background-color: var(--color-box-body);
+	}
+
+	.gitlgbt-sellingpoints .sellingpoint h3 {
+		font-size: 1.75rem;
+		font-weight: 700;
+	}
+
+ /* another part */
+	.gitlgbt-about {
+		max-width: 75rem;
+		margin-inline: auto;
+		padding: 4rem 1.5rem 2rem;
+	}
+
+	.gitlgbt-about .text {
+		max-width: 64rem;
+		font-size: 1.375rem;
+		color: var(--color-text-light);
+	}
+
+	.gitlgbt-about h2 {
+		margin-block-end: 1rem;
+		font-size: 2.5rem;
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--color-text);
+	}
+
+	.gitlgbt-about p {
+		margin-block-end: 1rem;
+	}
+
+	.gitlgbt-about a {
+		display: inline-flex;
+		align-items: center;
+		font-size: 1.375rem;
+		font-weight: 500;
+		color: var(--color-primary);
+	}
+
+	.gitlgbt-about a svg {
+		width: 1.75rem;
+		height: 1.75rem;
+		margin-inline-start: 0.25rem;
+		fill: currentColor;
+	}
+
+	.gitlgbt-who {
+		display: flex;
+		gap: 2rem;
+		padding: 4rem 2rem;
+		align-items: center;
+		justify-content: center;
+		font-size: 1.25rem;
+	}
+
+	.gitlgbt-who img {
+		width: 6rem;
+	}
+
+	@media screen and (max-width: 400px) {
+		.gitlgbt-who {
+			flex-direction: column;
+		}
+	}
+
+	.gitlgbt-who .text {
+		width: 100%;
+		max-width: 20rem;
+	}
+
+	.gitlgbt-who h2 {
+		font-size: 2rem;
+		font-weight: 700;
+		margin-block-end: 0.5rem;
+	}
+
+	@media only screen and (min-width: 767.98px) {
+		.gitlgbt-hero {
+			padding: 3rem 2rem;
+			padding-block-end: 9rem;
+			margin-block-end: -6rem;
+		}
+
+		.gitlgbt-hero-inner {
+			grid-template-columns: 7fr 5fr;
+			gap: 2rem;
+		}
+
+		.gitlgbt-hero .text {
+			text-align: start;
+		}
+
+		.gitlgbt-hero .text h1 {
+			font-size: 3.5rem;
+			margin-inline: 0;
+		}
+
+		.gitlgbt-hero .text p {
+			font-size: 1.625rem;
+			margin-inline: 0;
+		}
+
+		.gitlgbt-hero .img {
+			order: 0;
+			width: auto;
+			height: auto;
+			margin: 0;
+		}
+
+		.gitlgbt-hero .img img {
+			width: 100%;
+			max-width: 20rem;
+			height: auto;
+		}
+	}
+
+	@media only screen and (min-width: 900px) {
+		.gitlgbt-sellingpoints {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>
+<main>
+	<div class="gitlgbt-hero">
+		<div class="background" style="background-image: url('{{AppSubUrl}}/assets/gitlgbt_forntend/Fosh.png')"></div>
+		<div class="gitlgbt-hero-inner">
+			<div class="text">
+				<h1>Git hosting</h1>
+				<p>git.lgbt is community-led effort we Offering Git hosting, CI</p>
+			</div>
+			<div class="img">
+				<img src="{{AppSubUrl}}/assets/img/logo.svg" alt="{{AppName}}" />
+			</div>
+		</div>
+	</div>
+	<div class="gitlgbt-sellingpoints">
+
+	<div class="sellingpoint">
+       <h3>Open Source</h3>
+         <p>
+	        git.lgbt runs on a <a href="{{AppSubUrl}}/gitlgbt/forgejo">custom fork</a> of
+	        <a target="_blank" rel="noopener noreferrer" href="https://forgejo.org/">Forgejo</a>. 
+	        witch is all opensource and free software.
+         </p>
+	</div>
+
+		<div class="sellingpoint">
+			<h3>Privacy</h3>
+			<p>
+				we are not interested in your data
+				<br> 
+				We have no ads, trackers, and no third party cookies. 
+			</p>
+		</div>
+
+	</div>
+	<div class="gitlgbt-about">
+		<div class="text">
+			<h2>HI</h2>
+			<p> Software development, but free! We don't Have Hard limit we trying our best to support opensource project and 
+			    it community by providing an safe and inclusive space and resource as much as we can
+			</p>
+			<a href="{{AppSubUrl}}/gitlgbt/org/src/branch/main/TermsOfUse.md">
+				Fair Use Policy
+				<svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
+			</a>
+		</div>
+	</div>
+</main>
+{{template "base/footer" .}}

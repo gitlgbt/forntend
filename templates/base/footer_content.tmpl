@@ -1,0 +1,169 @@
+<style>
+    .gitlgbt-footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr repeat(3, 1fr);
+        gap: 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 1rem 1rem;
+        text-align: left;
+    }
+    .page-footer a {
+        color: var(--color-text-light);
+    }
+    .page-footer a:hover {
+        color: var(--color-primary);
+    }
+    .page-footer .gitlgbt-footer-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--color-text);
+    }
+    .gitlgbt-footer-logo img {
+        height: 2rem;
+        width: auto;
+    }
+    .gitlgbt-footer-line {
+        display: flex;
+        align-items: center;
+        gap: 0.1rem;
+        margin-top: 0.6rem;
+        font-size: 0.85rem;
+        color: var(--color-text-light);
+    }
+    .gitlgbt-footer-line span {
+        min-width: 75px;
+    }
+    .gitlgbt-footer-line a {
+        display: inline-flex;
+        align-items: center;
+    }
+    .gitlgbt-footer-line img {
+        height: 1.5rem;
+        width: auto;
+    }
+    .gitlgbt-footer-version {
+        margin-top: 0.6rem;
+        font-size: 0.8rem;
+        color: var(--color-text-light);
+    }
+    .gitlgbt-footer-col b {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--color-text);
+    }
+    .gitlgbt-footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .gitlgbt-footer-col li {
+        margin: 0.3rem 0;
+    }
+    .gitlgbt-footer-bottom {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem;
+        border-top: 1px solid var(--color-secondary);
+        font-size: 0.85rem;
+        color: var(--color-text-light);
+    }
+    @media (max-width: 767px) {
+        .gitlgbt-footer-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .gitlgbt-footer-brand {
+            grid-column: 1 / -1;
+        }
+    }
+    @media (max-width: 480px) {
+        .gitlgbt-footer-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<footer class="page-footer" role="group" aria-label="{{ctx.Locale.Tr "aria.footer"}}">
+    <div class="gitlgbt-footer-grid">
+        <div class="gitlgbt-footer-brand">
+            <a class="gitlgbt-footer-logo" href="{{AppSubUrl}}/">
+                <img src="{{AssetUrlPrefix}}/img/logo.svg" alt="Gitlgbt logo" loading="lazy">
+                <span>Gitlgbt</span>
+            </a>
+
+            <div class="gitlgbt-footer-line">
+                <span>Powered by</span>
+                <a target="_blank" rel="noopener noreferrer" href="https://git.lgbt/gitlgbt/forgejo" aria-label="Forgejo">
+                    <img src="{{AssetUrlPrefix}}/gitlgbt_forntend/forgejo-wordmark.svg" alt="Forgejo wordmark" loading="lazy">
+                </a>
+            </div>
+
+            <div class="gitlgbt-footer-line">
+                <span>run on</span>
+                <a href="https://git.lgbt/fryrvo" aria-label="Fryrvo">
+                    <img src="{{AssetUrlPrefix}}/gitlgbt_forntend/Fryrvopride.svg" alt="Fryrvo logo" loading="lazy">
+                </a>
+            </div>
+
+                <div class="gitlgbt-footer-version">
+                    {{ctx.Locale.Tr "version"}}: {{if .IsAdmin}}<a href="{{AppSubUrl}}/admin/config">{{AppVer}}</a>
+                    {{else}}{{AppVerNoMetadata}}{{end}}
+                </div>
+        </div>
+
+        <div class="gitlgbt-footer-col">
+            <b>Explore</b>
+            <ul>
+                <li><a href="{{AppSubUrl}}/explore/repos">Repositories</a></li>
+                <li><a href="{{AppSubUrl}}/explore/users">Users</a></li>
+                <li><a href="{{AppSubUrl}}/explore/organizations">Organizations</a></li>
+            </ul>
+        </div>
+
+        <div class="gitlgbt-footer-col">
+            <b>Help</b>
+            <ul>
+                <!-- <li><a target="_blank" rel="noopener noreferrer" href="https://status.fryrvo.com/">Status</a></li> -->
+                {{if .EnableSwagger}}<li><a href="{{AppSubUrl}}/api/swagger">API</a></li>{{end}}
+                <li><a href="https://git.lgbt/gitlgbt/forgejo">Source Code</a></li>
+                <li><a href="https://git.lgbt/gitlgbt/theme">Theme Source</a></li>
+            </ul>
+        </div>
+
+        <div class="gitlgbt-footer-col">
+            <b>Legal</b>
+            <ul>
+                <li><a href="{{AppSubUrl}}/gitlgbt/org/src/branch/main/TermsOfUse.md">Terms</a></li>
+                <li><a href="{{AppSubUrl}}/gitlgbt/org/src/branch/main/PrivacyPolicy.md">Privacy Policy</a></li>
+                <li><a href="https://git.lgbt/gitlgbt/forgejo/src/branch/main/NOTICE.md">{{ctx.Locale.Tr "licenses"}}</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="gitlgbt-footer-bottom">
+        <div class="ui language bottom floating slide up dropdown link item button">
+            {{svg "octicon-globe"}}
+            <div class="text">{{ctx.Locale.LangName}}</div>
+            <div class="menu language-menu">
+                {{range .AllLangs}}
+                    <a lang="{{.Lang}}" data-url="{{AppSubUrl}}/?lang={{.Lang}}" class="item {{if eq ctx.Locale.Lang .Lang}}active selected{{end}}">{{.Name}}</a>
+                {{end}}
+            </div>
+        </div>
+    </div>
+
+    <div class="tw-hidden">
+        {{if and .TemplateLoadTimes ShowFooterTemplateLoadTime}}
+            {{ctx.Locale.Tr "page"}}: {{LoadTimes .PageStartTime}}<br>
+            {{ctx.Locale.Tr "template"}}{{if .TemplateName}} {{.TemplateName}}{{end}}: {{call .TemplateLoadTimes}}
+        {{end}}
+    </div>
+</footer>
