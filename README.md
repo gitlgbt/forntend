@@ -31,7 +31,7 @@ git.lgbt's own non-code assets (such as logos and graphics file) are licensed un
 Third-party assets retain their respective licenses.
 <br>
 <br>
-source code license under [NON-AI-MIT](https://github.com/gitlgbt/forntend/blob/main/LICENSE)
+source code license under [NON-AI-MIT](/LICENSE)
 
 Copyright (C) 2026 git.lgbt Authors and contributors
 
